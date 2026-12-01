@@ -19,3 +19,12 @@ path. Keep the checkout in place so the link stays valid.
 Use `./install.sh neovim`, `./install.sh tools`, `./install.sh configs`, or
 `./install.sh shell` to run an individual step. `bash installer.sh` also runs
 the same setup.
+
+## Python REPL
+
+Open a Python file in Neovim and press `Space r r` to toggle the REPL.
+Press `Space r l` to send the current line, or select code in Visual mode and
+press `Space r s`. Press `Space r R` to restart the REPL.
+
+Iron runs `python3` from your PATH. Activate your project's virtual environment
+before launching Neovim to use that environment's Python and packages.

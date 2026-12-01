@@ -28,6 +28,10 @@
       "rev": "48d7c3db291a2c7c1825905c227a6bc81c83b837",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
+    "iron.nvim": {
+      "rev": "412bda80063d88f92041322655c35e5c34f341a0",
+      "src": "https://github.com/Vigemus/iron.nvim"
+    },
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"

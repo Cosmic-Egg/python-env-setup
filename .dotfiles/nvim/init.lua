@@ -14,6 +14,7 @@ vim.pack.add({
   'https://github.com/nvim-mini/mini.nvim',
   'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/ojroques/vim-oscyank',
+  'https://github.com/Vigemus/iron.nvim',
 }, { confirm = false })
 
 -- Options --
@@ -86,6 +87,24 @@ lsp.enable('pyrefly')
 -- Autocommands --
 
 -- Plugins --
+require('iron.core').setup {
+    config = {
+        repl_definition = {
+            python = {
+                command = { 'python3' },
+                format = require('iron.fts.common').bracketed_paste_python,
+                env = { PYTHON_BASIC_REPL = '1' },
+            },
+        },
+        repl_open_cmd = require('iron.view').split.rightbelow('%35'),
+    },
+    keymaps = {
+        toggle_repl = '<leader>rr',
+        restart_repl = '<leader>rR',
+        send_line = '<leader>rl',
+        visual_send = '<leader>rs',
+    },
+}
 require('fzf-lua').setup(
 	{
     actions = {
