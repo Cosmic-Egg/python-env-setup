@@ -33,15 +33,6 @@ install_pyrefly() {
     echo "    Installed."
 }
 
-install_ipython() {
-    echo "==> Installing IPython"
-
-    UV_TOOL_BIN_DIR="$BIN_DIR" uv tool install ipython@latest
-
-    echo "    Installed."
-}
-
 if has uv; then echo '==> uv already installed'; else install_uv; fi
 if has ruff; then echo '==> Ruff already installed'; else install_ruff; fi
 if has pyrefly; then echo '==> Pyrefly already installed'; else install_pyrefly; fi
-if has ipython; then echo '==> IPython already installed'; else install_ipython; fi
