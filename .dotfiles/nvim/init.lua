@@ -90,11 +90,7 @@ lsp.enable('pyrefly')
 require('iron.core').setup {
     config = {
         repl_definition = {
-            python = {
-                command = { 'python3' },
-                format = require('iron.fts.common').bracketed_paste_python,
-                env = { PYTHON_BASIC_REPL = '1' },
-            },
+            python = require('iron.fts.python').ipython,
         },
         repl_open_cmd = require('iron.view').split.rightbelow('%35'),
     },

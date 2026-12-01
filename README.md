@@ -1,7 +1,7 @@
 # Python Env Setup
 
 Set up Neovim with the configuration in this repository, fzf, ripgrep, fd, uv,
-Ruff, and Pyrefly. The installer runs without sudo on Linux x86-64 and ARM64,
+Ruff, Pyrefly, and IPython. The installer runs without sudo on Linux x86-64 and ARM64,
 including WSL. It needs Bash, Git, curl, tar, and access to GitHub and PyPI.
 
 ```sh
@@ -26,5 +26,7 @@ Open a Python file in Neovim and press `Space r r` to toggle the REPL.
 Press `Space r l` to send the current line, or select code in Visual mode and
 press `Space r s`. Press `Space r R` to restart the REPL.
 
-Iron runs `python3` from your PATH. Activate your project's virtual environment
-before launching Neovim to use that environment's Python and packages.
+Iron runs `ipython` from your PATH. If you already ran the installer, run
+`./install.sh tools` to add IPython. To use your project's packages in the
+REPL, install IPython in that project's virtual environment and activate it
+before launching Neovim.
