@@ -11,8 +11,8 @@ link_config() {
             echo "==> Config already linked: $target"
             return
         fi
-        rm -- "$target"
-    elif [ -e "$target" ]; then
+    fi
+    if [ -e "$target" ] || [ -L "$target" ]; then
         backup="${target}.backup.$(date +%Y%m%d%H%M%S)"
         while [ -e "$backup" ] || [ -L "$backup" ]; do backup="${backup}.1"; done
         echo "==> Backing up $target to $backup"
@@ -22,10 +22,4 @@ link_config() {
     echo "==> Linked $target -> $source"
 }
 
-for editor in helix nvim; do
-    if [ -d "$DOTFILES_DIR/$editor" ]; then
-        link_config "$DOTFILES_DIR/$editor" "$HOME/.config/$editor"
-    else
-        echo "WARNING: $DOTFILES_DIR/$editor not found; skipping"
-    fi
-done
+link_config "$DOTFILES_DIR/nvim" "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"

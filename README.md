@@ -1,4 +1,21 @@
 # Python Env Setup
-The goal of this repo is to quickly setup a local python env with neovim (my config) and Astral's python tools (Ty and Ruff)
 
+Set up Neovim with the configuration in this repository, fzf, ripgrep, fd, uv,
+Ruff, and Pyrefly. The installer runs without sudo on Linux x86-64 and ARM64,
+including WSL. It needs Bash, Git, curl, tar, and access to GitHub and PyPI.
 
+```sh
+git clone --branch v2 https://github.com/Cosmic-Egg/python-env-setup.git
+cd python-env-setup
+./install.sh
+```
+
+Open a new shell and run `nvim`. Neovim installs its plugins on the first launch.
+The installer uses Neovim 0.12 or newer and puts downloaded commands in
+`~/.local/bin`. It links the repo's Neovim config into
+`${XDG_CONFIG_HOME:-$HOME/.config}/nvim` and backs up any existing config at that
+path. Keep the checkout in place so the link stays valid.
+
+Use `./install.sh neovim`, `./install.sh tools`, `./install.sh configs`, or
+`./install.sh shell` to run an individual step. `bash installer.sh` also runs
+the same setup.

@@ -9,6 +9,10 @@ OPT_DIR="$HOME/.local/opt"
 DOTFILES_DIR="$REPO_DIR/.dotfiles"
 mkdir -p "$BIN_DIR" "$OPT_DIR"
 export PATH="$BIN_DIR:$HOME/.cargo/bin:$PATH"
+if [ "$(uname -s)" != Linux ]; then
+    echo "This installer supports Linux, including WSL." >&2
+    exit 1
+fi
 ARCH="$(uname -m)"
 case "$ARCH" in
     x86_64) NVIM_ARCH=x86_64; RG_ARCH=x86_64-unknown-linux-musl; FD_ARCH=x86_64-unknown-linux-musl ;;

@@ -10,7 +10,7 @@ install_uv() {
     curl -LsSf https://astral.sh/uv/install.sh \
         -o "$TMP_DIR/uv-install.sh"
 
-    sh "$TMP_DIR/uv-install.sh"
+    UV_INSTALL_DIR="$BIN_DIR" UV_NO_MODIFY_PATH=1 sh "$TMP_DIR/uv-install.sh"
 
     export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
@@ -20,19 +20,19 @@ install_uv() {
 install_ruff() {
     echo "==> Installing Ruff"
 
-    uv tool install ruff@latest
+    UV_TOOL_BIN_DIR="$BIN_DIR" uv tool install ruff@latest
 
     echo "    Installed."
 }
 
-install_ty() {
-    echo "==> Installing ty"
+install_pyrefly() {
+    echo "==> Installing Pyrefly"
 
-    uv tool install ty@latest
+    UV_TOOL_BIN_DIR="$BIN_DIR" uv tool install pyrefly@latest
 
     echo "    Installed."
 }
 
 if has uv; then echo '==> uv already installed'; else install_uv; fi
 if has ruff; then echo '==> Ruff already installed'; else install_ruff; fi
-if has ty; then echo '==> ty already installed'; else install_ty; fi
+if has pyrefly; then echo '==> Pyrefly already installed'; else install_pyrefly; fi

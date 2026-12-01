@@ -73,49 +73,27 @@ install_fd() {
 }
 
 install_fzf() {
-    if command -v fzf &>/dev/null; then
-        echo "fzf already installed: $(fzf --version)"
-        return
-    fi
+    echo "==> Installing fzf"
 
-    echo "Installing fzf..."
-
-    local version="0.74.5"
-    local arch
-    arch="$(uname -m)"
-
-    case "$arch" in
-        x86_64)  arch="amd64" ;;
-        aarch64) arch="arm64" ;;
-        *)
-            echo "Unsupported architecture: $arch"
-            return 1
-            ;;
+    local tag version arch
+    tag="$(latest_tag junegunn/fzf)"
+    version="${tag#v}"
+    case "$NVIM_ARCH" in
+        x86_64) arch=amd64 ;;
+        arm64) arch=arm64 ;;
     esac
 
-    local tmp_dir
-    tmp_dir="$(mktemp -d)"
-
     curl -fsSL \
-        "https://github.com/junegunn/fzf/releases/download/v${version}/fzf-${version}-linux_${arch}.tar.gz" \
-        -o "$tmp_dir/fzf.tar.gz" || {
-            rm -rf "$tmp_dir"
-            return 1
-        }
-
-    tar -xzf "$tmp_dir/fzf.tar.gz" -C "$tmp_dir" || {
-        rm -rf "$tmp_dir"
-        return 1
-    }
-
-    mkdir -p "$HOME/.local/bin"
-    install -m 755 "$tmp_dir/fzf" "$HOME/.local/bin/fzf"
-
-    rm -rf "$tmp_dir"
-
-    echo "fzf installed successfully."
+        "https://github.com/junegunn/fzf/releases/download/${tag}/fzf-${version}-linux_${arch}.tar.gz" \
+        -o "$TMP_DIR/fzf.tar.gz"
+    tar -xzf "$TMP_DIR/fzf.tar.gz" -C "$TMP_DIR" fzf
+    install -m 755 "$TMP_DIR/fzf" "$BIN_DIR/fzf"
 }
 
 if has rg; then echo '==> ripgrep already installed'; else install_ripgrep; fi
 if has fd; then echo '==> fd already installed'; else install_fd; fi
-if has fzf; then echo '==> fzf already installed'; else install_fzf; fi
+if has fzf && fzf --bash >/dev/null 2>&1; then
+    echo '==> fzf already installed'
+else
+    install_fzf
+fi

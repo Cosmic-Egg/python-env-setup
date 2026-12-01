@@ -3,6 +3,19 @@ local keymap = vim.keymap
 local lsp = vim.lsp
 vim.g.mapleader = " "
 
+-- Register dependencies before applying the colorscheme or configuring plugins.
+vim.pack.add({
+  { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' },
+  'https://github.com/folke/tokyonight.nvim',
+  'https://github.com/sainnhe/everforest',
+  'https://github.com/neovim/nvim-lspconfig',
+  'https://github.com/nvim-lua/plenary.nvim',
+  'https://github.com/folke/todo-comments.nvim',
+  'https://github.com/nvim-mini/mini.nvim',
+  'https://github.com/ibhagwan/fzf-lua',
+  'https://github.com/ojroques/vim-oscyank',
+}, { confirm = false })
+
 -- Options --
 option.number = true
 option.relativenumber = true
@@ -66,24 +79,13 @@ keymap.set('n', 'grd', function() require('fzf-lua').lsp_definitions() end, { de
 -- keymap.set('n', 'grd', function() MiniExtra.pickers.lsp({ scope = 'definition' }) end, { desc = 'LSP definitions' })
 --
 -- LSP --
-vim.pack.add{
-  { src = 'https://github.com/neovim/nvim-lspconfig' },
-}
 lsp.enable('ruff')
 -- lsp.enable('ty')
 lsp.enable('pyrefly')
 
 -- Autocommands --
 
--- ColorSchemes --
-vim.pack.add({ 'https://github.com/folke/tokyonight.nvim' })
-vim.pack.add({ 'https://github.com/sainnhe/everforest' })
-
 -- Plugins --
-vim.pack.add({ 'https://github.com/folke/todo-comments.nvim' })
-vim.pack.add({ 'https://github.com/nvim-mini/mini.nvim' })
-vim.pack.add({'https://github.com/ibhagwan/fzf-lua'})
-
 require('fzf-lua').setup(
 	{
     actions = {
