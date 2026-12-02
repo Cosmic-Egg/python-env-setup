@@ -90,17 +90,50 @@ lsp.enable('pyrefly')
 require('iron.core').setup {
     config = {
         repl_definition = {
-            python = require('iron.fts.python').ipython,
+            python = {
+				command = { "ipython", "--no-autoindent" },
+				format = require("iron.fts.common").bracketed_paste_python,
+				block_dividers = { "# %%", "#%%" },
+				env = {PYTHON_BASIC_REPL = "1"}
+			},
         },
-        repl_open_cmd = require('iron.view').split.rightbelow('%35'),
+        repl_open_cmd = require('iron.view').split.rightbelow('35%'),
     },
     keymaps = {
+        -- REPL management
         toggle_repl = '<leader>rr',
         restart_repl = '<leader>rR',
+        interrupt = '<leader>ri',
+        clear = '<leader>rc',
+        exit = '<leader>rq',
+
+        -- Code execution
         send_line = '<leader>rl',
         visual_send = '<leader>rs',
+        send_motion = '<leader>rs',
+        send_file = '<leader>rf',
+        send_paragraph = '<leader>rp',
+        send_until_cursor = '<leader>ru',
+        send_code_block = '<leader>rb',
+        send_code_block_and_move = '<leader>rn',
+
+        -- Marking code
+        mark_motion = '<leader>rm',
+        mark_visual = '<leader>rm',
+        send_mark = '<leader>re',
+        remove_mark = '<leader>rd',
+
+        cr = '<leader>r<CR>',
     },
+	ignore_blank_lines = true
 }
+
+-- Window management
+vim.keymap.set('n', '<leader>rw', '<cmd>IronFocus<CR>')
+vim.keymap.set('n', '<leader>re', '<C-w>k', { desc = 'Return to editor' })
+-- vim.keymap.set('n', '<leader>rh', '<cmd>IronHide<CR>')
+vim.keymap.set('t', '<Esc><Esc>', [[<C-\><C-n>]], { silent = true, desc = 'Exit terminal mode' })
+
 require('fzf-lua').setup(
 	{
     actions = {
